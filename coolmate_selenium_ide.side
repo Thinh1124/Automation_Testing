@@ -1,0 +1,131 @@
+{
+  "id": "3b9f9de5-4f65-4d57-bf77-77ad3e2f84aa",
+  "version": "2.0",
+  "name": "Coolmate E2E - Auth, Filter, Search",
+  "url": "https://www.coolmate.me",
+  "tests": [
+    {
+      "id": "t-login-001",
+      "name": "LOGIN_001 - Đăng nhập thành công",
+      "commands": [
+        { "id": "c1", "command": "open", "target": "/", "value": "" },
+        { "id": "c2", "command": "click", "target": "linkText=Tài khoản", "value": "" },
+        { "id": "c3", "command": "click", "target": "linkText=Đăng nhập", "value": "" },
+        { "id": "c4", "command": "type", "target": "name=email", "value": "${valid_email}" },
+        { "id": "c5", "command": "type", "target": "name=password", "value": "${valid_password}" },
+        { "id": "c6", "command": "click", "target": "css=button[type='submit']", "value": "" },
+        { "id": "c7", "command": "assertText", "target": "css=.account-info, css=.user-info", "value": "${account_expected_text}" }
+      ]
+    },
+    {
+      "id": "t-login-002",
+      "name": "LOGIN_002 - Đăng nhập sai mật khẩu",
+      "commands": [
+        { "id": "c8", "command": "open", "target": "/account/login", "value": "" },
+        { "id": "c9", "command": "type", "target": "name=email", "value": "${valid_email}" },
+        { "id": "c10", "command": "type", "target": "name=password", "value": "${invalid_password}" },
+        { "id": "c11", "command": "click", "target": "css=button[type='submit']", "value": "" },
+        { "id": "c12", "command": "assertText", "target": "css=.form-message, css=.alert", "value": "${login_error_text}" }
+      ]
+    },
+    {
+      "id": "t-register-001",
+      "name": "REGISTER_001 - Đăng ký tài khoản mới",
+      "commands": [
+        { "id": "c13", "command": "open", "target": "/account/register", "value": "" },
+        { "id": "c14", "command": "type", "target": "name=firstName", "value": "${first_name}" },
+        { "id": "c15", "command": "type", "target": "name=lastName", "value": "${last_name}" },
+        { "id": "c16", "command": "type", "target": "name=email", "value": "${new_email}" },
+        { "id": "c17", "command": "type", "target": "name=phone", "value": "${phone}" },
+        { "id": "c18", "command": "type", "target": "name=password", "value": "${register_password}" },
+        { "id": "c19", "command": "type", "target": "name=confirmPassword", "value": "${register_password}" },
+        { "id": "c20", "command": "click", "target": "css=input[type='checkbox']", "value": "" },
+        { "id": "c21", "command": "click", "target": "css=button[type='submit']", "value": "" },
+        { "id": "c22", "command": "assertText", "target": "css=.account-info, css=.toast-message", "value": "${register_success_text}" }
+      ]
+    },
+    {
+      "id": "t-register-002",
+      "name": "REGISTER_002 - Đăng ký email đã tồn tại",
+      "commands": [
+        { "id": "c23", "command": "open", "target": "/account/register", "value": "" },
+        { "id": "c24", "command": "type", "target": "name=firstName", "value": "${first_name}" },
+        { "id": "c25", "command": "type", "target": "name=lastName", "value": "${last_name}" },
+        { "id": "c26", "command": "type", "target": "name=email", "value": "${existing_email}" },
+        { "id": "c27", "command": "type", "target": "name=phone", "value": "${phone}" },
+        { "id": "c28", "command": "type", "target": "name=password", "value": "${register_password}" },
+        { "id": "c29", "command": "type", "target": "name=confirmPassword", "value": "${register_password}" },
+        { "id": "c30", "command": "click", "target": "css=button[type='submit']", "value": "" },
+        { "id": "c31", "command": "assertText", "target": "css=.form-message, css=.alert", "value": "${register_error_text}" }
+      ]
+    },
+    {
+      "id": "t-filter-001",
+      "name": "FILTER_001 - Lọc theo danh mục + size + màu",
+      "commands": [
+        { "id": "c32", "command": "open", "target": "/collections/all", "value": "" },
+        { "id": "c33", "command": "click", "target": "css=[data-filter='category'] [data-value='${category}']", "value": "" },
+        { "id": "c34", "command": "click", "target": "css=[data-filter='size'] [data-value='${size}']", "value": "" },
+        { "id": "c35", "command": "click", "target": "css=[data-filter='color'] [data-value='${color}']", "value": "" },
+        { "id": "c36", "command": "assertText", "target": "css=.active-filters", "value": "${category}" },
+        { "id": "c37", "command": "assertElementPresent", "target": "css=.product-grid .product-item", "value": "" }
+      ]
+    },
+    {
+      "id": "t-filter-002",
+      "name": "FILTER_002 - Sắp xếp giá từ thấp đến cao",
+      "commands": [
+        { "id": "c38", "command": "open", "target": "/collections/all", "value": "" },
+        { "id": "c39", "command": "click", "target": "css=select[name='sort_by']", "value": "" },
+        { "id": "c40", "command": "select", "target": "css=select[name='sort_by']", "value": "label=${sort_low_to_high_label}" },
+        { "id": "c41", "command": "assertValue", "target": "css=select[name='sort_by']", "value": "${sort_low_to_high_value}" },
+        { "id": "c42", "command": "assertElementPresent", "target": "css=.product-grid .product-item", "value": "" }
+      ]
+    },
+    {
+      "id": "t-search-001",
+      "name": "SEARCH_001 - Tìm kiếm sản phẩm hợp lệ",
+      "commands": [
+        { "id": "c43", "command": "open", "target": "/", "value": "" },
+        { "id": "c44", "command": "click", "target": "css=button[aria-label*='Search'], css=.header-search", "value": "" },
+        { "id": "c45", "command": "type", "target": "css=input[type='search'], name=q", "value": "${search_keyword}" },
+        { "id": "c46", "command": "sendKeys", "target": "css=input[type='search'], name=q", "value": "${KEY_ENTER}" },
+        { "id": "c47", "command": "assertText", "target": "css=.search-heading, css=.search-title", "value": "${search_keyword}" },
+        { "id": "c48", "command": "assertElementPresent", "target": "css=.product-grid .product-item", "value": "" }
+      ]
+    },
+    {
+      "id": "t-search-002",
+      "name": "SEARCH_002 - Tìm kiếm không có kết quả",
+      "commands": [
+        { "id": "c49", "command": "open", "target": "/search", "value": "" },
+        { "id": "c50", "command": "type", "target": "css=input[type='search'], name=q", "value": "${search_no_result_keyword}" },
+        { "id": "c51", "command": "sendKeys", "target": "css=input[type='search'], name=q", "value": "${KEY_ENTER}" },
+        { "id": "c52", "command": "assertText", "target": "css=.search-empty, css=.no-results", "value": "${no_result_text}" }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "s-main-001",
+      "name": "Coolmate Regression Suite",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 30000,
+      "tests": [
+        "t-login-001",
+        "t-login-002",
+        "t-register-001",
+        "t-register-002",
+        "t-filter-001",
+        "t-filter-002",
+        "t-search-001",
+        "t-search-002"
+      ]
+    }
+  ],
+  "urls": [
+    "https://www.coolmate.me"
+  ],
+  "plugins": []
+}
